@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MediFlow | Appointment Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.85)), 
+                        url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(255,255,255,0.98);
+            border-radius: 20px;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-area i { font-size: 1.5rem; color: #2563eb; }
+        .logo-area h3 { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+        
+        .nav-menu { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+        .nav-menu a { text-decoration: none; color: #475569; font-weight: 500; font-size: 0.85rem; transition: 0.2s; }
+        .nav-menu a:hover { color: #2563eb; }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 { color: white; font-size: 1.8rem; font-weight: 700; }
+        .page-header h1 i { margin-right: 10px; color: #3b82f6; }
+        
+        .back-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        
+        .back-btn:hover { background: rgba(255,255,255,0.25); }
+        
+        /* Booking Grid */
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 1.8rem;
+        }
+        
+        /* Form Card */
+        .form-card, .appointments-card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 28px;
+            padding: 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+        
+        .form-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #eef2ff;
+            color: #0f172a;
+        }
+        
+        .form-title i { color: #2563eb; margin-right: 8px; }
+        
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .input-icon { position: relative; }
+        .input-icon i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        .input-icon input, .input-icon select, .input-icon textarea {
+            width: 100%;
+            padding: 11px 14px 11px 42px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            background: #fefefe;
+            transition: 0.2s;
+        }
+        
+        .input-icon input:focus, .input-icon select:focus, .input-icon textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+        
+        .input-icon textarea {
+            padding: 11px 14px 11px 42px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        
+        .book-btn {
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+        
+        .book-btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+        }
+        
+        /* Appointments List */
+        .appointment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eef2ff;
+            transition: 0.2s;
+        }
+        
+        .appointment-item:hover { background: #f8fafc; }
+        
+        .appointment-info strong { font-size: 0.9rem; }
+        .appointment-info small { font-size: 0.7rem; color: #64748b; }
+        
+        .reminder-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin: 0 4px;
+            font-size: 0.9rem;
+            padding: 6px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        
+        .reminder-actions button:hover { background: #f1f5f9; }
+        .reschedule-btn { color: #f59e0b; }
+        .cancel-btn { color: #ef4444; }
+        .reminder-btn { color: #2563eb; }
+        .reminder-sent { color: #10b981; font-size: 0.7rem; display: inline-block; margin-top: 4px; }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+        }
+        
+        .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+        
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .booking-grid { grid-template-columns: 1fr; }
+            .row-2 { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 20px 15px; }
+            .top-nav { flex-direction: column; }
+            .nav-menu { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div class="logo-area">
+                <i class="fas fa-hospital-user"></i>
+                <h3>MediFlow HMS</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/home.html">Dashboard</a></li>
+                <li><a href="/appointments.html" style="color:#2563eb;">Appointments</a></li>
+                <li><a href="/medical-records.html">Medical Records</a></li>
+                <li><a href="/patient-register.html">Patients</a></li>
+                <li><a href="/billing.html">Billing</a></li>
+                <li><a href="/login.html" onclick="logout(); return false;">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-calendar-check"></i> Appointment Management</h1>
+            <a href="/home.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+
+        <!-- Booking Grid -->
+        <div class="booking-grid">
+            <!-- Booking Form -->
+            <div class="form-card">
+                <div class="form-title">
+                    <i class="fas fa-plus-circle"></i> Book New Appointment
+                </div>
+                <form id="appointmentForm">
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>Patient Name *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="patientName" placeholder="Enter patient name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="patientPhone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="patientEmail" placeholder="patient@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Doctor *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-user-md"></i>
+                                <select id="doctorSelect" required>
+                                    <option value="">-- Select Doctor --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Time *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-clock"></i>
+                                <input type="time" id="appointmentTime" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <div class="input-icon">
+                            <i class="fas fa-stethoscope"></i>
+                            <textarea id="reason" rows="2" placeholder="Describe symptoms or reason for consultation..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>SMS Reminder</label>
+                            <div class="input-icon">
+                                <i class="fas fa-sms"></i>
+                                <select id="smsReminder">
+                                    <option>15 mins before</option>
+                                    <option>1 hour before</option>
+                                    <option>1 day before</option>
+                                    <option>No reminder</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Reminder</label>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                                <select id="emailReminder">
+                                    <option>1 hour before</option>
+                                    <option>1 day before</option>
+                                    <option>No reminder</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="book-btn" id="bookBtn">
+                        <i class="fas fa-save"></i> Book Appointment
+                    </button>
+                </form>
+            </div>
+
+            <!-- Appointments List -->
+            <div class="appointments-card">
+                <div class="form-title">
+                    <i class="fas fa-list"></i> Upcoming Appointments
+                </div>
+                <div id="appointmentsList">
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>No appointments scheduled</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i> Reminder sent successfully!
+    </div>
+
+    <script>
+        let appointments = [];
+        let doctors = [];
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            localStorage.removeItem('user');
+            sessionStorage.removeItem('userRole');
+            sessionStorage.removeItem('userId');
+            sessionStorage.removeItem('userName');
+            window.location.href = '/login.html';
+        }
+        
+        // Function to get CSRF token
+        function getCSRFToken() {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, 10) === 'csrftoken=') {
+                        cookieValue = decodeURIComponent(cookie.substring(10));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        
+        // Load doctors from API
+        async function loadDoctors() {
+            try {
+                const response = await fetch('/api/doctors/public/');
+                
+                if (response.ok) {
+                    doctors = await response.json();
+                } else {
+                    // Fallback data
+                    doctors = [
+                        { id: 1, name: "Dr. Sarah Johnson", specialty: "Cardiology" },
+                        { id: 2, name: "Dr. Vikram Mehta", specialty: "Neurology" },
+                        { id: 3, name: "Dr. Priya Kapoor", specialty: "Pediatrics" },
+                        { id: 4, name: "Dr. Anand Sharma", specialty: "Orthopedics" }
+                    ];
+                }
+                
+                const select = document.getElementById('doctorSelect');
+                select.innerHTML = '<option value="">-- Select Doctor --</option>' + 
+                    doctors.map(d => `<option value="${d.id}">${d.name} - ${d.specialty}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading doctors:', error);
+                doctors = [
+                    { id: 1, name: "Dr. Sarah Johnson", specialty: "Cardiology" },
+                    { id: 2, name: "Dr. Vikram Mehta", specialty: "Neurology" }
+                ];
+                const select = document.getElementById('doctorSelect');
+                select.innerHTML = '<option value="">-- Select Doctor --</option>' + 
+                    doctors.map(d => `<option value="${d.id}">${d.name} - ${d.specialty}</option>`).join('');
+            }
+        }
+        
+        // Load appointments from API
+        async function loadAppointments() {
+            try {
+                const token = localStorage.getItem('access_token');
+                const response = await fetch('/api/appointments/', {
+                    headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+                });
+                
+                if (response.ok) {
+                    appointments = await response.json();
+                    console.log('Loaded appointments:', appointments);
+                } else {
+                    appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+                }
+                renderAppointments();
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+                appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+                renderAppointments();
+            }
+        }
+        
+        // Render appointments list
+        function renderAppointments() {
+            const container = document.getElementById('appointmentsList');
+            
+            if (!appointments || appointments.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>No appointments scheduled</p></div>';
+                return;
+            }
+            
+            container.innerHTML = appointments.map((apt) => `
+                <div class="appointment-item" data-id="${apt.id}">
+                    <div class="appointment-info">
+                        <strong>${apt.patient}</strong><br>
+                        <small>${apt.doctor} | ${apt.date} ${apt.time}</small>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="cancel-btn" onclick="cancelAppointment(${apt.id})" title="Cancel">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Save appointments to localStorage
+        function saveAppointments() {
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+        }
+        
+        // Cancel appointment
+        async function cancelAppointment(id) {
+            if (confirm("Are you sure you want to cancel this appointment?")) {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const response = await fetch(`/api/appointments/${id}/update/`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': token ? `Bearer ${token}` : '',
+                            'X-CSRFToken': getCSRFToken()
+                        },
+                        body: JSON.stringify({ status: 'cancelled' })
+                    });
+                    
+                    if (response.ok) {
+                        alert("✅ Appointment cancelled successfully!");
+                        loadAppointments(); // Reload the list
+                    } else {
+                        // Remove from local storage if API fails
+                        appointments = appointments.filter(a => a.id !== id);
+                        saveAppointments();
+                        renderAppointments();
+                        alert("❌ Appointment cancelled successfully! (Saved locally)");
+                    }
+                } catch (error) {
+                    console.error('Error cancelling appointment:', error);
+                    appointments = appointments.filter(a => a.id !== id);
+                    saveAppointments();
+                    renderAppointments();
+                    alert("❌ Appointment cancelled successfully! (Saved locally)");
+                }
+            }
+        }
+        
+        // Book new appointment
+        document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const patientName = document.getElementById('patientName').value;
+            const patientPhone = document.getElementById('patientPhone').value;
+            const patientEmail = document.getElementById('patientEmail').value;
+            const doctorId = document.getElementById('doctorSelect').value;
+            const appointmentDate = document.getElementById('appointmentDate').value;
+            const appointmentTime = document.getElementById('appointmentTime').value;
+            const reason = document.getElementById('reason').value;
+            
+            if (!patientName || !patientPhone || !doctorId || !appointmentDate || !appointmentTime) {
+                alert('Please fill all required fields!');
+                return;
+            }
+            
+            const bookBtn = document.getElementById('bookBtn');
+            bookBtn.disabled = true;
+            bookBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+            
+            // Format time to HH:MM:SS
+            const formattedTime = appointmentTime + ':00';
+            
+            const appointmentData = {
+                patient_name: patientName,
+                patient_phone: patientPhone,
+                patient_email: patientEmail,
+                doctor_id: parseInt(doctorId),
+                appointment_date: appointmentDate,
+                appointment_time: formattedTime,
+                reason: reason || 'General Checkup'
+            };
+            
+            console.log('Sending appointment data:', appointmentData);
+            
+            try {
+                const token = localStorage.getItem('access_token');
+                const response = await fetch('/api/appointments/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': token ? `Bearer ${token}` : '',
+                        'X-CSRFToken': getCSRFToken()
+                    },
+                    body: JSON.stringify(appointmentData)
+                });
+                
+                const result = await response.json();
+                console.log('Server response:', result);
+                
+                if (response.ok) {
+                    alert('✅ Appointment booked successfully!');
+                    document.getElementById('appointmentForm').reset();
+                    loadAppointments(); // Reload the list
+                } else {
+                    // Save locally if API fails
+                    const newAppointment = {
+                        id: Date.now(),
+                        patient: patientName,
+                        doctor: doctors.find(d => d.id == doctorId)?.name || 'Doctor',
+                        date: appointmentDate,
+                        time: appointmentTime,
+                        reason: reason
+                    };
+                    appointments.push(newAppointment);
+                    saveAppointments();
+                    renderAppointments();
+                    alert('✅ Appointment booked successfully! (Saved locally)');
+                    document.getElementById('appointmentForm').reset();
+                }
+            } catch (error) {
+                console.error('Error booking appointment:', error);
+                // Save locally
+                const newAppointment = {
+                    id: Date.now(),
+                    patient: patientName,
+                    doctor: doctors.find(d => d.id == doctorId)?.name || 'Doctor',
+                    date: appointmentDate,
+                    time: appointmentTime,
+                    reason: reason
+                };
+                appointments.push(newAppointment);
+                saveAppointments();
+                renderAppointments();
+                alert('✅ Appointment booked successfully! (Saved locally)');
+                document.getElementById('appointmentForm').reset();
+            } finally {
+                bookBtn.disabled = false;
+                bookBtn.innerHTML = '<i class="fas fa-save"></i> Book Appointment';
+            }
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').min = today;
+        
+        // Initialize
+        loadDoctors();
+        loadAppointments();
+        
+        // Make functions global for onclick
+        window.cancelAppointment = cancelAppointment;
+        window.logout = logout;
+    </script>
+</body>
+</html>

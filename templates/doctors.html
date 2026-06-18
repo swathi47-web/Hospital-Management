@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFlow | Doctors Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.85)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .top-nav {
+            background: rgba(255,255,255,0.98);
+            border-radius: 20px;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-menu { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+        .nav-menu a { text-decoration: none; color: #475569; font-weight: 500; }
+        .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        .doctor-card { background: rgba(255,255,255,0.98); border-radius: 24px; padding: 1.5rem; }
+        .leave-request, .shift-info { background: #f8fafc; padding: 0.8rem; border-radius: 16px; margin-top: 0.8rem; font-size: 0.75rem; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 28px; padding: 2rem; max-width: 450px; width: 90%; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .form-group input, .form-group select { width: 100%; padding: 0.6rem; border: 1.5px solid #e2e8f0; border-radius: 12px; }
+        button { background: #2563eb; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 30px; cursor: pointer; }
+        .tab-buttons { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .tab-btn { background: #e2e8f0; color: #334155; }
+        .tab-btn.active { background: #2563eb; color: white; }
+        .section { display: none; }
+        .section.active { display: block; }
+        @media (max-width: 768px) { .doctors-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <div class="logo-area"><i class="fas fa-hospital-user"></i><h3>MediFlow HMS</h3></div>
+            <ul class="nav-menu">
+                <li><a href="home.html">Dashboard</a></li>
+                <li><a href="appointments.html">Appointments</a></li>
+                <li><a href="medical-records.html">Medical Records</a></li>
+                <li><a href="doctors.html" style="color:#2563eb;">Doctors</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="page-header" style="display:flex; justify-content:space-between; margin-bottom:2rem;">
+            <h1 style="color:white;"><i class="fas fa-user-md"></i> Doctors Management</h1>
+            <button onclick="openAddDoctorModal()" style="background:#2563eb; color:white; border:none; padding:0.6rem 1.2rem; border-radius:40px;"><i class="fas fa-plus"></i> Add Doctor</button>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('doctors')">Doctors List</button>
+            <button class="tab-btn" onclick="showTab('leaves')">Leave Requests</button>
+            <button class="tab-btn" onclick="showTab('shifts')">Shift Schedule</button>
+        </div>
+
+        <div id="doctorsTab" class="section active"><div class="doctors-grid" id="doctorsGrid"></div></div>
+        <div id="leavesTab" class="section"><div class="doctors-grid" id="leaveRequestsGrid"></div></div>
+        <div id="shiftsTab" class="section"><div class="doctors-grid" id="shiftScheduleGrid"></div></div>
+    </div>
+
+    <!-- Add Doctor Modal -->
+    <div class="modal" id="doctorModal"><div class="modal-content"><h3>Add New Doctor</h3>
+        <form id="doctorForm"><div class="form-group"><label>Name</label><input type="text" id="docName" required></div>
+        <div class="form-group"><label>Specialty</label><input type="text" id="docSpecialty" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="docEmail" required></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="docPhone" required></div>
+        <div class="form-group"><label>Default Shift</label><select id="docShift"><option>Morning (9AM-1PM)</option><option>Afternoon (1PM-5PM)</option><option>Evening (5PM-9PM)</option><option>Full Day</option></select></div>
+        <button type="submit">Save Doctor</button></form>
+        <button onclick="closeModal()" style="background:#94a3b8; margin-top:0.5rem;">Cancel</button>
+    </div></div>
+
+    <!-- Leave Request Modal -->
+    <div class="modal" id="leaveModal"><div class="modal-content"><h3>Request Leave</h3>
+        <form id="leaveForm"><div class="form-group"><label>Doctor</label><select id="leaveDoctor" required></select></div>
+        <div class="form-group"><label>Start Date</label><input type="date" id="leaveStart" required></div>
+        <div class="form-group"><label>End Date</label><input type="date" id="leaveEnd" required></div>
+        <div class="form-group"><label>Reason</label><textarea id="leaveReason" rows="2"></textarea></div>
+        <button type="submit">Submit Request</button></form>
+        <button onclick="closeLeaveModal()" style="background:#94a3b8; margin-top:0.5rem;">Cancel</button>
+    </div></div>
+
+    <script>
+        let doctors = JSON.parse(localStorage.getItem('doctors')) || [
+            { id: 1, name: "Dr. Sarah Johnson", specialty: "Cardiology", email: "sarah@mediflow.com", phone: "+91 98765 12345", shift: "Morning (9AM-1PM)" },
+            { id: 2, name: "Dr. Vikram Mehta", specialty: "Neurology", email: "vikram@mediflow.com", phone: "+91 98765 12346", shift: "Afternoon (1PM-5PM)" }
+        ];
+        let leaveRequests = JSON.parse(localStorage.getItem('leaveRequests')) || [];
+        let shifts = JSON.parse(localStorage.getItem('shifts')) || doctors.map(d => ({ doctorId: d.id, shift: d.shift, date: new Date().toISOString().split('T')[0] }));
+
+        let nextDoctorId = doctors.length + 1;
+
+        function renderDoctors() {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = doctors.map(doc => `
+                <div class="doctor-card">
+                    <h3>${doc.name}</h3>
+                    <p><i class="fas fa-stethoscope"></i> ${doc.specialty}</p>
+                    <p><i class="fas fa-envelope"></i> ${doc.email}</p>
+                    <p><i class="fas fa-phone"></i> ${doc.phone}</p>
+                    <div class="shift-info"><i class="fas fa-clock"></i> Shift: ${doc.shift}</div>
+                    <div style="margin-top:0.8rem;"><button onclick="openLeaveModal(${doc.id})"><i class="fas fa-calendar-alt"></i> Request Leave</button>
+                    <button onclick="editShift(${doc.id})" style="background:#f59e0b;"><i class="fas fa-exchange-alt"></i> Change Shift</button></div>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaveRequests() {
+            const grid = document.getElementById('leaveRequestsGrid');
+            if (leaveRequests.length === 0) { grid.innerHTML = '<div style="background:white; border-radius:24px; padding:2rem; text-align:center;">No pending leave requests</div>'; return; }
+            grid.innerHTML = leaveRequests.map(req => {
+                const doctor = doctors.find(d => d.id === req.doctorId);
+                return `<div class="doctor-card"><h3>${doctor?.name || 'Unknown'}</h3><p><i class="fas fa-calendar"></i> ${req.startDate} to ${req.endDate}</p><p><i class="fas fa-comment"></i> ${req.reason}</p>
+                <p>Status: <span style="color:#f59e0b;">Pending</span></p><div><button onclick="approveLeave(${req.id})" style="background:#10b981;">Approve</button>
+                <button onclick="rejectLeave(${req.id})" style="background:#ef4444;">Reject</button></div></div>`;
+            }).join('');
+        }
+
+        function renderShiftSchedule() {
+            const grid = document.getElementById('shiftScheduleGrid');
+            const today = new Date().toISOString().split('T')[0];
+            const todayShifts = shifts.filter(s => s.date === today);
+            if (todayShifts.length === 0) { grid.innerHTML = '<div style="background:white; border-radius:24px; padding:2rem; text-align:center;">No shifts scheduled for today</div>'; return; }
+            grid.innerHTML = todayShifts.map(shift => {
+                const doctor = doctors.find(d => d.id === shift.doctorId);
+                return `<div class="doctor-card"><h3>${doctor?.name || 'Unknown'}</h3><p><i class="fas fa-clock"></i> ${shift.shift}</p><p><i class="fas fa-calendar-day"></i> ${shift.date}</p></div>`;
+            }).join('');
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'doctors') { document.getElementById('doctorsTab').classList.add('active'); document.querySelector('.tab-btn').classList.add('active'); renderDoctors(); }
+            if (tab === 'leaves') { document.getElementById('leavesTab').classList.add('active'); document.querySelectorAll('.tab-btn')[1].classList.add('active'); renderLeaveRequests(); }
+            if (tab === 'shifts') { document.getElementById('shiftsTab').classList.add('active'); document.querySelectorAll('.tab-btn')[2].classList.add('active'); renderShiftSchedule(); }
+        }
+
+        function openAddDoctorModal() { document.getElementById('doctorModal').classList.add('active'); }
+        function closeModal() { document.getElementById('doctorModal').classList.remove('active'); }
+        function openLeaveModal(doctorId) {
+            const select = document.getElementById('leaveDoctor');
+            select.innerHTML = doctors.map(d => `<option value="${d.id}" ${d.id === doctorId ? 'selected' : ''}>${d.name}</option>`).join('');
+            document.getElementById('leaveModal').classList.add('active');
+        }
+        function closeLeaveModal() { document.getElementById('leaveModal').classList.remove('active'); }
+        function editShift(doctorId) {
+            const newShift = prompt("Enter new shift (Morning/Afternoon/Evening/Full Day):");
+            if (newShift) {
+                const doctor = doctors.find(d => d.id === doctorId);
+                if (doctor) doctor.shift = newShift;
+                localStorage.setItem('doctors', JSON.stringify(doctors));
+                renderDoctors();
+                alert("Shift updated successfully!");
+            }
+        }
+        function approveLeave(id) { leaveRequests = leaveRequests.filter(r => r.id !== id); localStorage.setItem('leaveRequests', JSON.stringify(leaveRequests)); renderLeaveRequests(); alert("Leave approved!"); }
+        function rejectLeave(id) { leaveRequests = leaveRequests.filter(r => r.id !== id); localStorage.setItem('leaveRequests', JSON.stringify(leaveRequests)); renderLeaveRequests(); alert("Leave rejected!"); }
+
+        document.getElementById('doctorForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newDoctor = {
+                id: nextDoctorId++,
+                name: document.getElementById('docName').value,
+                specialty: document.getElementById('docSpecialty').value,
+                email: document.getElementById('docEmail').value,
+                phone: document.getElementById('docPhone').value,
+                shift: document.getElementById('docShift').value
+            };
+            doctors.push(newDoctor);
+            localStorage.setItem('doctors', JSON.stringify(doctors));
+            closeModal();
+            renderDoctors();
+            alert("Doctor added successfully!");
+        });
+
+        document.getElementById('leaveForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newRequest = {
+                id: leaveRequests.length + 1,
+                doctorId: parseInt(document.getElementById('leaveDoctor').value),
+                startDate: document.getElementById('leaveStart').value,
+                endDate: document.getElementById('leaveEnd').value,
+                reason: document.getElementById('leaveReason').value
+            };
+            leaveRequests.push(newRequest);
+            localStorage.setItem('leaveRequests', JSON.stringify(leaveRequests));
+            closeLeaveModal();
+            renderLeaveRequests();
+            alert("Leave request submitted!");
+        });
+
+        renderDoctors();
+    </script>
+</body>
+</html>

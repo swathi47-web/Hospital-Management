@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MediFlow | Doctor Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        
+        /* Top Navigation */
+        .top-navbar {
+            background: white;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-area i {
+            font-size: 1.8rem;
+            color: #2563eb;
+            background: #eef2ff;
+            padding: 8px;
+            border-radius: 14px;
+        }
+        
+        .logo-area h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #2563eb;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .notification-icon {
+            position: relative;
+            font-size: 1.2rem;
+            color: #64748b;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 20px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        
+        .user-profile img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .doctor-info h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        
+        .doctor-info p {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        .role-badge {
+            background: #eef2ff;
+            color: #2563eb;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .main-container {
+            padding: 1.5rem 2rem;
+        }
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(125deg, #0f172a, #1e293b);
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        .welcome-banner h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-banner p {
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+        }
+        
+        .stat-info .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        
+        .stat-info h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #64748b;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            background: #eef2ff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #2563eb;
+        }
+        
+        /* Tabs */
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            background: transparent;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #64748b;
+        }
+        
+        .tab-btn.active {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .card-header a {
+            font-size: 0.75rem;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        /* Doctors Grid */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.1);
+            border-color: #2563eb;
+        }
+        
+        .doctor-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .doctor-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .specialty-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #2563eb;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .doctor-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: #475569;
+            padding: 0.4rem 0;
+        }
+        
+        .doctor-detail i {
+            width: 20px;
+            color: #2563eb;
+        }
+        
+        .status-available {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-busy {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+        }
+        
+        .rating i {
+            color: #fbbf24;
+            font-size: 0.7rem;
+        }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 1rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #eef2ff;
+        }
+        
+        .data-table th {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .data-table td {
+            font-size: 0.85rem;
+        }
+        
+        .status-pill {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        
+        .status-scheduled { background: #dbeafe; color: #2563eb; }
+        .status-completed { background: #dcfce7; color: #15803d; }
+        .status-cancelled { background: #fee2e2; color: #dc2626; }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        
+        .action-btn.view {
+            background: #eef2ff;
+            color: #2563eb;
+        }
+        
+        .action-btn.complete {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+        
+        /* Schedule List */
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eef2ff;
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-patient h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .schedule-patient p {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        .schedule-time {
+            font-weight: 600;
+            color: #2563eb;
+        }
+        
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f172a;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #94a3b8;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 900px) {
+            .mobile-menu-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; background: white; padding: 1rem; border-radius: 20px; margin-top: 0.5rem; }
+            .nav-links.active { display: flex; }
+            .main-container { padding: 1rem; }
+            .doctors-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+            .tab-buttons { width: 100%; justify-content: center; }
+            .tab-btn { padding: 0.5rem 1rem; font-size: 0.75rem; }
+        }
+        
+        @media (max-width: 600px) {
+            .data-table { font-size: 0.75rem; }
+            .data-table th, .data-table td { padding: 0.6rem 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <nav class="top-navbar">
+        <div class="logo-area">
+            <i class="fas fa-hospital-user"></i>
+            <h2>MediFlow HMS</h2>
+        </div>
+        
+        <div class="mobile-menu-toggle" id="mobileMenuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'doctor_dashboard' %}" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="{% url 'appointments' %}"><i class="fas fa-calendar-alt"></i> Appointments</a></li>
+            <li><a href="{% url 'medical_records' %}"><i class="fas fa-notes-medical"></i> Medical Records</a></li>
+            <li><a href="{% url 'patient_register' %}"><i class="fas fa-procedures"></i> Patients</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <div class="notification-icon">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge" id="notificationCount">0</span>
+            </div>
+            <div class="user-profile" id="userProfile">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Doctor" id="doctorAvatar">
+                <div class="doctor-info">
+                    <h4 id="doctorName">Dr. Sarah Johnson</h4>
+                    <p id="doctorSpecialty">Cardiology</p>
+                </div>
+                <span class="role-badge"><i class="fas fa-user-md"></i> Doctor</span>
+            </div>
+            <a href="{% url 'login' %}" style="color: #ef4444; text-decoration: none;" onclick="api.logout(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-container">
+        
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h2 id="welcomeMsg">Welcome back, Dr. Sarah Johnson 👋</h2>
+            <p>Here's your hospital overview and colleague information.</p>
+            <div class="date-badge">
+                <i class="far fa-calendar-alt"></i> <span id="currentDate"></span>
+            </div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card" onclick="showTab('alldoctors')">
+                <div class="stat-info">
+                    <h4>Total Doctors</h4>
+                    <div class="number" id="totalDoctors">0</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+            </div>
+            <div class="stat-card" onclick="showTab('mypatients')">
+                <div class="stat-info">
+                    <h4>My Patients</h4>
+                    <div class="number" id="myPatients">0</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="stat-card" onclick="showTab('myappointments')">
+                <div class="stat-info">
+                    <h4>Today's Appointments</h4>
+                    <div class="number" id="todayAppointments">0</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Departments</h4>
+                    <div class="number" id="totalDepartments">0</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-building"></i></div>
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('alldoctors')">👨‍⚕️ All Doctors</button>
+            <button class="tab-btn" onclick="showTab('mypatients')">🩺 My Patients</button>
+            <button class="tab-btn" onclick="showTab('myappointments')">📅 My Appointments</button>
+            <button class="tab-btn" onclick="showTab('schedule')">⏰ Today's Schedule</button>
+        </div>
+        
+        <!-- All Doctors Tab -->
+        <div id="alldoctors-tab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-stethoscope"></i> All Doctors in Hospital</h3>
+                    <span id="doctorCount" style="font-size:0.7rem; color:#64748b;"></span>
+                </div>
+                <div class="doctors-grid" id="allDoctorsGrid">
+                    <!-- Doctors will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- My Patients Tab -->
+        <div id="mypatients-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-procedures"></i> My Patients</h3>
+                    <a href="{% url 'patient_register' %}">+ Register New</a>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Patient ID</th><th>Name</th><th>Last Visit</th><th>Diagnosis</th><th>Status</th><th>Action</th>
+                            </thead>
+                        <tbody id="myPatientsList">
+                            <tr><td colspan="6" class="empty-state"><i class="fas fa-user-slash"></i><br>No patients assigned</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- My Appointments Tab -->
+        <div id="myappointments-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-calendar-alt"></i> My Appointments</h3>
+                    <a href="{% url 'appointments' %}">Book New</a>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Action</th>
+                            </thead>
+                        <tbody id="myAppointmentsList">
+                            <tr><td colspan="6" class="empty-state"><i class="fas fa-calendar-times"></i><br>No appointments scheduled</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Today's Schedule Tab -->
+        <div id="schedule-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> Today's Schedule</h3>
+                    <span id="todayDate" style="font-size:0.75rem; color:#64748b;"></span>
+                </div>
+                <div id="todayScheduleList">
+                    <div class="empty-state"><i class="fas fa-calendar-day"></i><br>No appointments scheduled for today</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 MediFlow Hospital Management System | Doctor Portal | Secure & HIPAA Compliant</p>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script>
+        // Current logged-in doctor
+        let currentDoctor = {
+            id: 1,
+            name: "Dr. Sarah Johnson",
+            specialty: "Cardiology",
+            email: "sarah@mediflow.com",
+            phone: "+91 98765 12345",
+            avatar: "https://randomuser.me/api/portraits/women/28.jpg"
+        };
+        
+        // Try to load from localStorage
+        try {
+            const savedDoctor = localStorage.getItem('currentDoctor');
+            if (savedDoctor) {
+                currentDoctor = JSON.parse(savedDoctor);
+            } else {
+                localStorage.setItem('currentDoctor', JSON.stringify(currentDoctor));
+            }
+        } catch(e) { console.log('Using default doctor'); }
+        
+        // Data stores
+        let allDoctors = [];
+        let patients = [];
+        let appointments = [];
+        
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        
+        // Update doctor display
+        function updateDoctorDisplay() {
+            document.getElementById('doctorName').textContent = currentDoctor.name;
+            document.getElementById('doctorSpecialty').textContent = currentDoctor.specialty;
+            document.getElementById('welcomeMsg').textContent = `Welcome back, ${currentDoctor.name} 👋`;
+            if (document.getElementById('doctorAvatar')) {
+                document.getElementById('doctorAvatar').src = currentDoctor.avatar;
+            }
+        }
+        
+        // Load all doctors from API
+        async function loadAllDoctors() {
+            try {
+                const doctors = await api.getDoctors();
+                if (doctors && doctors.length > 0) {
+                    allDoctors = doctors;
+                } else {
+                    // Fallback data
+                    allDoctors = [
+                        { id: 1, name: "Dr. Sarah Johnson", specialty: "Cardiology", email: "sarah@mediflow.com", phone: "+91 98765 12345", experience: 12, status: "available", rating: 4.8, room: "Room 204" },
+                        { id: 2, name: "Dr. Vikram Mehta", specialty: "Neurology", email: "vikram@mediflow.com", phone: "+91 98765 12346", experience: 15, status: "busy", rating: 4.9, room: "Room 108" },
+                        { id: 3, name: "Dr. Priya Kapoor", specialty: "Pediatrics", email: "priya@mediflow.com", phone: "+91 98765 12347", experience: 10, status: "available", rating: 5.0, room: "Room 312" },
+                        { id: 4, name: "Dr. Anand Sharma", specialty: "Orthopedics", email: "anand@mediflow.com", phone: "+91 98765 12348", experience: 8, status: "available", rating: 4.7, room: "Room 156" },
+                        { id: 5, name: "Dr. Neha Gupta", specialty: "Dermatology", email: "neha@mediflow.com", phone: "+91 98765 12349", experience: 7, status: "off", rating: 4.9, room: "Room 45" }
+                    ];
+                }
+                renderAllDoctors();
+                updateStats();
+            } catch (error) {
+                console.error('Error loading doctors:', error);
+                // Use fallback data
+                allDoctors = [
+                    { id: 1, name: "Dr. Sarah Johnson", specialty: "Cardiology", email: "sarah@mediflow.com", phone: "+91 98765 12345", experience: 12, status: "available", rating: 4.8, room: "Room 204" },
+                    { id: 2, name: "Dr. Vikram Mehta", specialty: "Neurology", email: "vikram@mediflow.com", phone: "+91 98765 12346", experience: 15, status: "busy", rating: 4.9, room: "Room 108" },
+                    { id: 3, name: "Dr. Priya Kapoor", specialty: "Pediatrics", email: "priya@mediflow.com", phone: "+91 98765 12347", experience: 10, status: "available", rating: 5.0, room: "Room 312" },
+                    { id: 4, name: "Dr. Anand Sharma", specialty: "Orthopedics", email: "anand@mediflow.com", phone: "+91 98765 12348", experience: 8, status: "available", rating: 4.7, room: "Room 156" },
+                    { id: 5, name: "Dr. Neha Gupta", specialty: "Dermatology", email: "neha@mediflow.com", phone: "+91 98765 12349", experience: 7, status: "off", rating: 4.9, room: "Room 45" }
+                ];
+                renderAllDoctors();
+                updateStats();
+            }
+        }
+        
+        // Load patients
+        async function loadPatients() {
+            try {
+                const allPatients = await api.getPatients();
+                if (allPatients && allPatients.length > 0) {
+                    patients = allPatients;
+                } else {
+                    patients = [
+                        { id: "P001", name: "Emily Rodriguez", lastVisit: "2026-01-15", diagnosis: "Hypertension", status: "Active", doctorId: 1 },
+                        { id: "P002", name: "James Wilson", lastVisit: "2026-01-12", diagnosis: "Migraine", status: "Active", doctorId: 2 },
+                        { id: "P003", name: "Sophia Chen", lastVisit: "2026-01-10", diagnosis: "Fever", status: "Recovering", doctorId: 3 },
+                        { id: "P004", name: "Michael Brown", lastVisit: "2026-01-08", diagnosis: "Fracture", status: "Active", doctorId: 4 },
+                        { id: "P005", name: "William Turner", lastVisit: "2026-01-03", diagnosis: "Diabetes", status: "Active", doctorId: 1 }
+                    ];
+                }
+                renderMyPatients();
+                updateStats();
+            } catch (error) {
+                console.error('Error loading patients:', error);
+            }
+        }
+        
+        // Load appointments
+        async function loadAppointments() {
+            try {
+                const allAppointments = await api.getAppointments();
+                if (allAppointments && allAppointments.length > 0) {
+                    appointments = allAppointments;
+                } else {
+                    appointments = [
+                        { id: 1, patient: "Emily Rodriguez", doctorId: 1, date: "2026-01-15", time: "10:30 AM", reason: "Follow-up", status: "Completed" },
+                        { id: 2, patient: "James Wilson", doctorId: 2, date: "2026-01-15", time: "11:45 AM", reason: "Consultation", status: "Scheduled" },
+                        { id: 3, patient: "William Turner", doctorId: 1, date: new Date().toISOString().split('T')[0], time: "9:30 AM", reason: "Blood Pressure Check", status: "Completed" }
+                    ];
+                }
+                renderMyAppointments();
+                renderTodaySchedule();
+                updateStats();
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+            }
+        }
+        
+        // Render all doctors grid
+        function renderAllDoctors() {
+            const grid = document.getElementById('allDoctorsGrid');
+            document.getElementById('doctorCount').textContent = `(${allDoctors.length} doctors)`;
+            document.getElementById('totalDoctors').textContent = allDoctors.length;
+            document.getElementById('totalDepartments').textContent = [...new Set(allDoctors.map(d => d.specialty))].length;
+            
+            if (allDoctors.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><i class="fas fa-user-md"></i><br>No doctors found</div>';
+                return;
+            }
+            
+            grid.innerHTML = allDoctors.map(doc => `
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>${doc.name}</h3>
+                    <span class="specialty-badge"><i class="fas fa-stethoscope"></i> ${doc.specialty}</span>
+                    <div class="doctor-detail"><i class="fas fa-envelope"></i> ${doc.email}</div>
+                    <div class="doctor-detail"><i class="fas fa-phone"></i> ${doc.phone}</div>
+                    <div class="doctor-detail"><i class="fas fa-door-open"></i> ${doc.room || 'Not assigned'}</div>
+                    <div class="doctor-detail"><i class="fas fa-calendar"></i> ${doc.experience}+ years exp</div>
+                    <div class="rating">
+                        ${generateStars(doc.rating || 4.5)}
+                        <span style="margin-left: 5px;">${doc.rating || 4.5}</span>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="${doc.status === 'available' ? 'status-available' : 'status-busy'}">
+                            ${doc.status === 'available' ? '● Available' : (doc.status === 'busy' ? '● In Consultation' : '● Off Duty')}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Generate star rating
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalf = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star"></i>';
+            if (hasHalf) stars += '<i class="fas fa-star-half-alt"></i>';
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) stars += '<i class="far fa-star"></i>';
+            return stars;
+        }
+        
+        // Render my patients
+        function renderMyPatients() {
+            const myPatients = patients.filter(p => p.doctorId === currentDoctor.id);
+            document.getElementById('myPatients').textContent = myPatients.length;
+            const tbody = document.getElementById('myPatientsList');
+            
+            if (myPatients.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><i class="fas fa-user-slash"></i><br>No patients assigned</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = myPatients.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><strong>${p.name}</strong></td>
+                    <td>${p.lastVisit || 'N/A'}</td>
+                    <td>${p.diagnosis || 'N/A'}</td>
+                    <td><span class="status-pill status-completed">${p.status || 'Active'}</span></td>
+                    <td><button class="action-btn view" onclick="viewPatient('${p.id}')">View</button></td>
+                </tr>
+            `).join('');
+        }
+        
+        // Render my appointments
+        function renderMyAppointments() {
+            const myApps = appointments.filter(a => a.doctorId === currentDoctor.id);
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('todayAppointments').textContent = appointments.filter(a => a.doctorId === currentDoctor.id && a.date === today).length;
+            const tbody = document.getElementById('myAppointmentsList');
+            
+            if (myApps.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><i class="fas fa-calendar-times"></i><br>No appointments scheduled</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = myApps.map(a => `
+                <tr>
+                    <td><strong>${a.patient}</strong></td>
+                    <td>${a.date}</td>
+                    <td>${a.time}</td>
+                    <td>${a.reason || 'General Checkup'}</td>
+                    <td><span class="status-pill ${a.status === 'Completed' ? 'status-completed' : 'status-scheduled'}">${a.status || 'Scheduled'}</span></td>
+                    <td><button class="action-btn complete" onclick="markComplete(${a.id})">Complete</button></td>
+                </tr>
+            `).join('');
+        }
+        
+        // Render today's schedule
+        function renderTodaySchedule() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayApps = appointments.filter(a => a.doctorId === currentDoctor.id && a.date === today);
+            const container = document.getElementById('todayScheduleList');
+            
+            if (todayApps.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-day"></i><br>No appointments scheduled for today</div>';
+                return;
+            }
+            
+            container.innerHTML = todayApps.map(a => `
+                <div class="schedule-item">
+                    <div class="schedule-patient">
+                        <h4>${a.patient}</h4>
+                        <p>${a.reason || 'General Checkup'}</p>
+                    </div>
+                    <div class="schedule-time">${a.time}</div>
+                    <div><span class="status-pill ${a.status === 'Completed' ? 'status-completed' : 'status-scheduled'}">${a.status || 'Scheduled'}</span></div>
+                </div>
+            `).join('');
+        }
+        
+        // Mark appointment as complete
+        async function markComplete(id) {
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                appointment.status = "Completed";
+                try {
+                    await api.updateAppointment(id, { status: "completed" });
+                } catch(e) { console.log('API update failed, using localStorage'); }
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                renderMyAppointments();
+                renderTodaySchedule();
+                alert(`✅ Appointment with ${appointment.patient} marked as completed!`);
+            }
+        }
+        
+        // View patient details
+        function viewPatient(patientId) {
+            const patient = patients.find(p => p.id === patientId);
+            if (patient) {
+                alert(`📋 Patient Details:\n\nName: ${patient.name}\nID: ${patient.id}\nLast Visit: ${patient.lastVisit || 'N/A'}\nDiagnosis: ${patient.diagnosis || 'N/A'}\nStatus: ${patient.status || 'Active'}`);
+            } else {
+                alert('Patient not found');
+            }
+        }
+        
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            if (event && event.target) event.target.classList.add('active');
+        }
+        
+        // Update stats
+        function updateStats() {
+            document.getElementById('totalDoctors').textContent = allDoctors.length;
+            document.getElementById('myPatients').textContent = patients.filter(p => p.doctorId === currentDoctor.id).length;
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('todayAppointments').textContent = appointments.filter(a => a.doctorId === currentDoctor.id && a.date === today).length;
+            document.getElementById('totalDepartments').textContent = [...new Set(allDoctors.map(d => d.specialty))].length;
+        }
+        
+        // Load all data
+        async function loadAllData() {
+            updateDoctorDisplay();
+            await loadAllDoctors();
+            await loadPatients();
+            await loadAppointments();
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuToggle')?.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // Make functions global for onclick
+        window.showTab = showTab;
+        window.viewPatient = viewPatient;
+        window.markComplete = markComplete;
+        
+        // Initialize
+        loadAllData();
+    </script>
+</body>
+</html>

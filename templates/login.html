@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MediFlow | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.85)), 
+                        url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .login-container {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        .card-header {
+            background: linear-gradient(115deg, #0f172a, #1e293b);
+            padding: 28px;
+            text-align: center;
+            color: white;
+        }
+        .card-header i { font-size: 48px; background: rgba(59,130,246,0.25); padding: 14px; border-radius: 32px; margin-bottom: 12px; }
+        .card-header h2 { font-size: 1.6rem; font-weight: 700; }
+        .card-header p { font-size: 0.8rem; opacity: 0.8; }
+        .card-body { padding: 28px 32px 32px; }
+        
+        .role-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 60px;
+            flex-wrap: wrap;
+        }
+        .role-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .role-tab.active {
+            background: #2563eb;
+            color: white;
+        }
+        .role-tab:hover:not(.active) {
+            background: #e2e8f0;
+        }
+        
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+        .doctor-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .doctor-card:hover { border-color: #2563eb; background: #eef2ff; transform: translateY(-2px); }
+        .doctor-card.selected { border-color: #2563eb; background: #eef2ff; box-shadow: 0 4px 12px rgba(37,99,235,0.15); }
+        .doctor-avatar { width: 60px; height: 60px; background: linear-gradient(135deg, #2563eb, #1e40af); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+        .doctor-avatar i { font-size: 28px; color: white; }
+        .doctor-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+        .doctor-card p { font-size: 0.7rem; color: #64748b; }
+        
+        .simple-login {
+            margin-bottom: 24px;
+        }
+        .input-icon {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-icon i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        .input-icon input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .input-icon input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+        }
+        .login-btn {
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .login-btn:hover { background: #1e3a8a; transform: translateY(-2px); }
+        .login-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        
+        .register-redirect {
+            width: 100%;
+            background: transparent;
+            color: #2563eb;
+            padding: 12px;
+            border: 2px solid #2563eb;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .register-redirect:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .error-message { background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 16px; margin-bottom: 20px; font-size: 0.8rem; display: none; text-align: center; }
+        .info-text { text-align: center; font-size: 0.75rem; color: #64748b; margin-top: 20px; }
+        .info-text code { background: #f1f5f9; padding: 4px 8px; border-radius: 8px; color: #2563eb; }
+        .refresh-btn { background: #f1f5f9; border: none; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.7rem; margin-left: 10px; }
+        .refresh-btn:hover { background: #e2e8f0; }
+        .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid white; border-top: 2px solid #2563eb; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 8px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        @media (max-width: 480px) {
+            .doctors-grid { grid-template-columns: 1fr; }
+            .card-body { padding: 24px; }
+            .role-tab { padding: 8px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="card-header">
+            <i class="fas fa-hospital-user"></i>
+            <h2>MediFlow Login</h2>
+            <p>Login to access your dashboard</p>
+        </div>
+        <div class="card-body">
+            <button class="register-redirect" onclick="goToRegister()">
+                <i class="fas fa-user-plus"></i> Create New Account
+            </button>
+            
+            <div class="error-message" id="errorMsg"></div>
+            
+            <div class="role-tabs">
+                <button class="role-tab" onclick="selectRole('admin')" id="tab-admin">
+                    <i class="fas fa-crown"></i> Admin
+                </button>
+                <button class="role-tab" onclick="selectRole('doctor')" id="tab-doctor">
+                    <i class="fas fa-user-md"></i> Doctor
+                </button>
+                <button class="role-tab active" onclick="selectRole('users')" id="tab-users">
+                    <i class="fas fa-users"></i> Users
+                </button>
+            </div>
+            
+            <div id="adminSection" style="display: none;">
+                <div class="simple-login">
+                    <div class="input-icon"><i class="fas fa-user"></i><input type="text" id="adminUsername" placeholder="Username (admin)"></div>
+                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="adminPassword" placeholder="Password"></div>
+                    <button class="login-btn" id="adminLoginBtn" onclick="adminLogin()">Login as Admin</button>
+                </div>
+                <div class="info-text">Admin: <code>admin</code> / <code>admin123</code></div>
+            </div>
+            
+            <div id="usersSection">
+                <div class="simple-login">
+                    <div class="input-icon"><i class="fas fa-envelope"></i><input type="text" id="userEmail" placeholder="Email or Username"></div>
+                    <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="userPassword" placeholder="Password"></div>
+                    <button class="login-btn" id="userLoginBtn" onclick="userLogin()">Login as User</button>
+                </div>
+                <div class="info-text">Use your registered email and password</div>
+            </div>
+            
+            <div id="doctorSection" style="display: none;">
+                <p style="font-size: 0.8rem; margin-bottom: 16px; display: flex; justify-content: space-between;">
+                    <span><i class="fas fa-stethoscope"></i> Select your doctor profile:</span>
+                    <button class="refresh-btn" onclick="loadDoctors()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </p>
+                <div class="doctors-grid" id="doctorsGrid"><div style="grid-column: span 2; text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Loading doctors...</div></div>
+                <div class="input-icon"><i class="fas fa-lock"></i><input type="password" id="doctorPassword" placeholder="Enter your password"></div>
+                <button class="login-btn" id="doctorLoginBtn" onclick="doctorLogin()">Login to My Dashboard</button>
+                <div class="info-text">Doctor Password: <code>doctor123</code></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let doctorsList = [];
+        let selectedDoctor = null;
+
+        function goToRegister() {
+            window.location.href = '/register.html';
+        }
+
+        function getCSRFToken() {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, 10) === 'csrftoken=') {
+                        cookieValue = decodeURIComponent(cookie.substring(10));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Clear dummy tokens on page load
+        (function clearDummyTokens() {
+            const token = localStorage.getItem('access_token');
+            if (token && token.includes('dummy')) {
+                console.log('🧹 Clearing dummy token from storage');
+                localStorage.clear();
+                sessionStorage.clear();
+            }
+        })();
+
+        // API Login function
+        async function apiLogin(username, password) {
+            try {
+                console.log('📤 Sending login request to /api/auth/login/');
+                console.log('📤 Username:', username);
+                const response = await fetch('/api/auth/login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCSRFToken(),
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                console.log('📥 Response status:', response.status);
+                
+                if (response.ok && data.access) {
+                    console.log('✅ Login successful!');
+                    return { success: true, data: data };
+                } else {
+                    console.log('❌ Login failed:', data);
+                    return { success: false, error: data.error || 'Invalid credentials' };
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                return { success: false, error: 'Network error. Please check if server is running.' };
+            }
+        }
+
+        function selectRole(role) {
+            document.getElementById('tab-admin').classList.remove('active');
+            document.getElementById('tab-doctor').classList.remove('active');
+            document.getElementById('tab-users').classList.remove('active');
+            document.getElementById(`tab-${role}`).classList.add('active');
+            
+            document.getElementById('adminSection').style.display = role === 'admin' ? 'block' : 'none';
+            document.getElementById('usersSection').style.display = role === 'users' ? 'block' : 'none';
+            document.getElementById('doctorSection').style.display = role === 'doctor' ? 'block' : 'none';
+            
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        // Admin Login
+        async function adminLogin() {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const loginBtn = document.getElementById('adminLoginBtn');
+            
+            if (!username || !password) {
+                errorMsg.textContent = 'Please enter username and password!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span> Logging in...';
+            errorMsg.style.display = 'none';
+            
+            const result = await apiLogin(username, password);
+            
+            if (result.success) {
+                const data = result.data;
+                localStorage.setItem('access_token', data.access);
+                localStorage.setItem('refresh_token', data.refresh);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                sessionStorage.setItem('userRole', data.user.role);
+                sessionStorage.setItem('userId', data.user.id);
+                sessionStorage.setItem('userName', data.user.first_name + ' ' + data.user.last_name);
+                
+                console.log('✅ Redirecting to admin page...');
+                window.location.href = '/admin.html';
+            } else {
+                errorMsg.textContent = result.error || 'Invalid credentials! Use admin/admin123';
+                errorMsg.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Login as Admin';
+            }
+        }
+
+        // User Login
+        async function userLogin() {
+            const email = document.getElementById('userEmail').value.trim();
+            const password = document.getElementById('userPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const loginBtn = document.getElementById('userLoginBtn');
+            
+            if (!email || !password) {
+                errorMsg.textContent = 'Please enter email/username and password!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span> Logging in...';
+            errorMsg.style.display = 'none';
+            
+            const result = await apiLogin(email, password);
+            
+            if (result.success) {
+                const data = result.data;
+                localStorage.setItem('access_token', data.access);
+                localStorage.setItem('refresh_token', data.refresh);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                sessionStorage.setItem('userRole', data.user.role);
+                sessionStorage.setItem('userId', data.user.id);
+                sessionStorage.setItem('userName', data.user.first_name + ' ' + data.user.last_name);
+                
+                if (data.user.role === 'admin') {
+                    window.location.href = '/admin.html';
+                } else if (data.user.role === 'doctor') {
+                    window.location.href = '/dashboard.html';
+                } else {
+                    window.location.href = '/home.html';
+                }
+            } else {
+                errorMsg.textContent = result.error || 'Invalid credentials!';
+                errorMsg.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Login as User';
+            }
+        }
+
+        // Doctor Login - FIXED: Sets all required session variables
+        async function doctorLogin() {
+            const password = document.getElementById('doctorPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const loginBtn = document.getElementById('doctorLoginBtn');
+            
+            if (!selectedDoctor) {
+                errorMsg.textContent = 'Please select your doctor profile first!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            if (!password) {
+                errorMsg.textContent = 'Please enter your password!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span> Logging in...';
+            errorMsg.style.display = 'none';
+            
+            // Get the doctor's username
+            let doctorUsername = selectedDoctor.username;
+            if (!doctorUsername && selectedDoctor.email) {
+                doctorUsername = selectedDoctor.email.split('@')[0];
+            }
+            if (!doctorUsername) {
+                doctorUsername = selectedDoctor.name.toLowerCase().replace(/[^a-z]/g, '');
+            }
+            
+            console.log('📤 Doctor login with username:', doctorUsername);
+            console.log('📤 Selected doctor:', selectedDoctor);
+            
+            const result = await apiLogin(doctorUsername, password);
+            
+            if (result.success) {
+                const data = result.data;
+                
+                // Store authentication tokens
+                localStorage.setItem('access_token', data.access);
+                localStorage.setItem('refresh_token', data.refresh);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                // CRITICAL: Set ALL session variables that dashboard.html expects
+                sessionStorage.setItem('userRole', 'doctor');
+                sessionStorage.setItem('userId', data.user.id);
+                sessionStorage.setItem('userName', data.user.first_name + ' ' + data.user.last_name);
+                
+                // These are the key variables dashboard.html checks for
+                sessionStorage.setItem('currentDoctorId', selectedDoctor.id);
+                sessionStorage.setItem('currentDoctorName', selectedDoctor.name);
+                sessionStorage.setItem('currentDoctorSpecialty', selectedDoctor.specialty || 'General Medicine');
+                
+                // Also set in localStorage as backup
+                localStorage.setItem('userRole', 'doctor');
+                localStorage.setItem('currentDoctorId', selectedDoctor.id);
+                localStorage.setItem('currentDoctorName', selectedDoctor.name);
+                
+                // Verify storage worked
+                console.log('✅ Doctor login successful!');
+                console.log('✅ sessionStorage userRole:', sessionStorage.getItem('userRole'));
+                console.log('✅ sessionStorage currentDoctorId:', sessionStorage.getItem('currentDoctorId'));
+                console.log('✅ sessionStorage currentDoctorName:', sessionStorage.getItem('currentDoctorName'));
+                
+                // Redirect to dashboard
+                window.location.href = '/dashboard.html';
+            } else {
+                errorMsg.textContent = result.error || 'Invalid credentials! Use password: doctor123';
+                errorMsg.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Login to My Dashboard';
+            }
+        }
+
+        async function loadDoctors() {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = '<div style="grid-column: span 2; text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Loading doctors...</div>';
+            
+            try {
+                const response = await fetch('/api/doctors/public/', {
+                    headers: { 'Cache-Control': 'no-cache' }
+                });
+                
+                if (response.ok) {
+                    doctorsList = await response.json();
+                    console.log('✅ Loaded', doctorsList.length, 'doctors from API');
+                    console.log('Doctor list:', doctorsList.map(d => ({id: d.id, name: d.name, username: d.username, email: d.email, specialty: d.specialty})));
+                    localStorage.setItem('doctorsList', JSON.stringify(doctorsList));
+                } else {
+                    console.log('API returned', response.status, '- using cached doctors');
+                    const storedDoctors = localStorage.getItem('doctorsList');
+                    if (storedDoctors) {
+                        doctorsList = JSON.parse(storedDoctors);
+                        console.log('📦 Loaded', doctorsList.length, 'doctors from cache');
+                    } else {
+                        doctorsList = [];
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading doctors:', error);
+                const storedDoctors = localStorage.getItem('doctorsList');
+                doctorsList = storedDoctors ? JSON.parse(storedDoctors) : [];
+            }
+            renderDoctors();
+        }
+
+        function renderDoctors() {
+            const grid = document.getElementById('doctorsGrid');
+            if (!doctorsList || doctorsList.length === 0) {
+                grid.innerHTML = '<div style="grid-column: span 2; text-align: center; padding: 20px; color: #64748b;"><i class="fas fa-user-slash"></i><br>No doctors found</div>';
+                return;
+            }
+            
+            grid.innerHTML = doctorsList.map(doctor => `
+                <div class="doctor-card" onclick="selectDoctor(${doctor.id})" data-doctor-id="${doctor.id}">
+                    <div class="doctor-avatar"><i class="fas fa-user-md"></i></div>
+                    <h4>${doctor.name}</h4>
+                    <p>${doctor.specialty || 'General Medicine'}</p>
+                </div>
+            `).join('');
+            
+            if (selectedDoctor) {
+                const selectedCard = document.querySelector(`.doctor-card[data-doctor-id="${selectedDoctor.id}"]`);
+                if (selectedCard) selectedCard.classList.add('selected');
+            }
+        }
+
+        function selectDoctor(doctorId) {
+            selectedDoctor = doctorsList.find(d => d.id == doctorId);
+            document.querySelectorAll('.doctor-card').forEach(card => card.classList.remove('selected'));
+            const selectedCard = document.querySelector(`.doctor-card[data-doctor-id="${doctorId}"]`);
+            if (selectedCard) selectedCard.classList.add('selected');
+            document.getElementById('errorMsg').style.display = 'none';
+            document.getElementById('doctorPassword').focus();
+            
+            console.log('✅ Selected doctor:', selectedDoctor.name);
+            console.log('   ID:', selectedDoctor.id);
+            console.log('   Specialty:', selectedDoctor.specialty);
+            console.log('   Password: doctor123');
+        }
+
+        // Clear any old session data on login page
+        sessionStorage.removeItem('userRole');
+        sessionStorage.removeItem('currentDoctorId');
+        sessionStorage.removeItem('currentDoctorName');
+        
+        // Load doctors when page loads
+        loadDoctors();
+        
+        document.getElementById('doctorPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') doctorLogin();
+        });
+        document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') adminLogin();
+        });
+        document.getElementById('userPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') userLogin();
+        });
+        
+        // Set Users tab as default active
+        selectRole('users');
+        
+        window.selectRole = selectRole;
+        window.adminLogin = adminLogin;
+        window.userLogin = userLogin;
+        window.doctorLogin = doctorLogin;
+        window.selectDoctor = selectDoctor;
+        window.loadDoctors = loadDoctors;
+        window.goToRegister = goToRegister;
+    </script>
+</body>
+</html>

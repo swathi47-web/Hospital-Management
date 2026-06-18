@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MediFlow | Patient Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area i {
+            font-size: 1.5rem;
+            color: #2563eb;
+        }
+
+        .logo-area h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #2563eb;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .page-header h1 i {
+            margin-right: 10px;
+            color: #3b82f6;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Registration Form Card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 28px;
+            padding: 2rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .form-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #eef2ff;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-title i {
+            color: #2563eb;
+            font-size: 1.3rem;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .input-icon input,
+        .input-icon select,
+        .input-icon textarea {
+            width: 100%;
+            padding: 11px 14px 11px 42px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            background: #fefefe;
+            transition: 0.2s;
+        }
+
+        .input-icon input:focus,
+        .input-icon select:focus,
+        .input-icon textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-icon textarea {
+            padding: 11px 14px 11px 42px;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Full Width */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 8px 0;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-message {
+            display: none;
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Table Styles */
+        .patients-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .patients-table th,
+        .patients-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .patients-table th {
+            background: #f8fafc;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .patients-table td {
+            font-size: 0.8rem;
+        }
+
+        .patients-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .view-link {
+            color: #2563eb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .view-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1rem;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.7rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .top-nav {
+                flex-direction: column;
+            }
+            .nav-menu {
+                justify-content: center;
+            }
+            .form-card {
+                padding: 1.5rem;
+            }
+            .radio-group {
+                gap: 1rem;
+            }
+            .patients-table {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div class="logo-area">
+                <i class="fas fa-hospital-user"></i>
+                <h3>MediFlow HMS</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/home.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="/appointments.html"><i class="fas fa-calendar-alt"></i> Appointments</a></li>
+                <li><a href="/medical-records.html"><i class="fas fa-notes-medical"></i> Medical Records</a></li>
+                <li><a href="/patient-register.html" style="color: #2563eb; font-weight: 600;"><i class="fas fa-user-plus"></i> Register Patient</a></li>
+                <li><a href="/billing.html"><i class="fas fa-file-invoice"></i> Billing</a></li>
+                <li><a href="/login.html" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-user-plus"></i> Patient Registration</h1>
+            <a href="/home.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+
+        <!-- Success & Error Messages -->
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> Patient registered successfully! Patient ID: <span id="patientId"></span>
+        </div>
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-card">
+            <div class="form-title">
+                <i class="fas fa-notes-medical"></i>
+                New Patient Information
+            </div>
+
+            <form id="patientForm">
+                <div class="form-grid">
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="fullName" placeholder="Enter patient's full name" required>
+                        </div>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label>Date of Birth <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="dob" required>
+                        </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="Male" required> Male
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="Female"> Female
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="Other"> Other
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Blood Group -->
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <div class="input-icon">
+                            <i class="fas fa-tint"></i>
+                            <select id="bloodGroup">
+                                <option value="">Select Blood Group</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-phone-alt"></i>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label>Email</label>
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" placeholder="patient@example.com">
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group full-width">
+                        <label>Address</label>
+                        <div class="input-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <textarea id="address" placeholder="Enter complete address"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact Name -->
+                    <div class="form-group">
+                        <label>Emergency Contact Name</label>
+                        <div class="input-icon">
+                            <i class="fas fa-user-friends"></i>
+                            <input type="text" id="emergencyName" placeholder="Emergency contact person">
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact Number -->
+                    <div class="form-group">
+                        <label>Emergency Contact Number</label>
+                        <div class="input-icon">
+                            <i class="fas fa-phone-alt"></i>
+                            <input type="tel" id="emergencyPhone" placeholder="Emergency phone number">
+                        </div>
+                    </div>
+
+                    <!-- Medical History -->
+                    <div class="form-group full-width">
+                        <label>Medical History (Allergies / Chronic Conditions)</label>
+                        <div class="input-icon">
+                            <i class="fas fa-notes-medical"></i>
+                            <textarea id="medicalHistory" placeholder="Any known allergies, chronic diseases, or past surgeries..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-save"></i> Register Patient
+                </button>
+            </form>
+        </div>
+
+        <!-- Recently Registered Patients -->
+        <div class="form-card" style="margin-top: 1.5rem;">
+            <div class="form-title">
+                <i class="fas fa-history"></i>
+                Recently Registered Patients
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="patients-table">
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Registration Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentPatients">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <i class="fas fa-user-slash"></i><br>No patients registered yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 MediFlow Hospital Management System | Secure & HIPAA Compliant</p>
+        </footer>
+    </div>
+
+    <script>
+        let patients = [];
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            localStorage.removeItem('user');
+            sessionStorage.removeItem('userRole');
+            sessionStorage.removeItem('userId');
+            sessionStorage.removeItem('userName');
+            window.location.href = '/login.html';
+        }
+        
+        // Get CSRF token
+        function getCSRFToken() {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, 10) === 'csrftoken=') {
+                        cookieValue = decodeURIComponent(cookie.substring(10));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        
+        // Load patients from API/localStorage
+        async function loadPatients() {
+            try {
+                const token = localStorage.getItem('access_token');
+                const response = await fetch('/api/patients/', {
+                    headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+                });
+                
+                if (response.ok) {
+                    patients = await response.json();
+                    console.log('✅ Loaded patients from MySQL:', patients.length);
+                } else {
+                    patients = JSON.parse(localStorage.getItem('patients')) || [];
+                }
+                displayRecentPatients();
+            } catch (error) {
+                console.error('Error loading patients:', error);
+                patients = JSON.parse(localStorage.getItem('patients')) || [];
+                displayRecentPatients();
+            }
+        }
+        
+        // Display recent patients
+        function displayRecentPatients() {
+            const tbody = document.getElementById('recentPatients');
+            
+            if (!patients || patients.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><i class="fas fa-user-slash"></i><br>No patients registered yet</td></tr>';
+                return;
+            }
+            
+            // Show last 5 patients
+            const recent = [...patients].reverse().slice(0, 5);
+            tbody.innerHTML = recent.map(patient => `
+                <tr>
+                    <td><strong>${patient.id || patient.patient_id || 'N/A'}</strong></td>
+                    <td>${patient.fullName || patient.name || 'N/A'}</td>
+                    <td>${patient.phone || 'N/A'}</td>
+                    <td>${patient.regDate || patient.created_at?.split('T')[0] || 'N/A'}</td>
+                    <td>
+                        <a href="#" onclick="viewPatient('${patient.id}')" class="view-link">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Save patients to localStorage
+        function savePatients() {
+            localStorage.setItem('patients', JSON.stringify(patients));
+        }
+        
+        // Generate unique Patient ID
+        function generatePatientId() {
+            const prefix = 'P';
+            const year = new Date().getFullYear().toString().slice(-2);
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `${prefix}${year}${random}`;
+        }
+        
+        // View patient details
+        function viewPatient(id) {
+            const patient = patients.find(p => p.id == id);
+            if (patient) {
+                alert(`📋 Patient Details:\n\nID: ${patient.id}\nName: ${patient.fullName || patient.name}\nPhone: ${patient.phone}\nEmail: ${patient.email || 'N/A'}\nBlood Group: ${patient.bloodGroup || 'N/A'}\nAddress: ${patient.address || 'N/A'}\nEmergency Contact: ${patient.emergencyName || 'N/A'} (${patient.emergencyPhone || 'N/A'})\nMedical History: ${patient.medicalHistory || 'None'}`);
+            } else {
+                alert('Patient not found');
+            }
+        }
+        
+        // Show message
+        function showMessage(type, message, patientId = null) {
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            const patientIdSpan = document.getElementById('patientId');
+            
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            if (type === 'success') {
+                if (patientId) patientIdSpan.textContent = patientId;
+                successMsg.style.display = 'block';
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            } else if (type === 'error') {
+                document.getElementById('errorText').textContent = message;
+                errorMsg.style.display = 'block';
+                setTimeout(() => {
+                    errorMsg.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // Add patient to MySQL
+        async function addPatientToMySQL(patientData) {
+    const token = localStorage.getItem('access_token');
+    
+    const requestBody = {
+        name: patientData.fullName,
+        email: patientData.email,
+        phone: patientData.phone,
+        date_of_birth: patientData.dob,
+        blood_group: patientData.bloodGroup,
+        emergency_contact_name: patientData.emergencyName,
+        emergency_contact_phone: patientData.emergencyPhone,
+        medical_history: patientData.medicalHistory
+    };
+    
+    console.log('📤 Saving to MySQL:', requestBody);
+    
+    const response = await fetch('/api/patients/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': token ? `Bearer ${token}` : '',
+            'X-CSRFToken': getCSRFToken()
+        },
+        body: JSON.stringify(requestBody)
+    });
+    
+    const result = await response.json();
+    console.log('📥 MySQL Response:', result);
+    
+    if (!response.ok) {
+        throw new Error(result.error || `Server error: ${response.status}`);
+    }
+    
+    return result;
+}
+        
+        // Handle form submission
+        const form = document.getElementById('patientForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const dob = document.getElementById('dob').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            const emergencyName = document.getElementById('emergencyName').value;
+            const emergencyPhone = document.getElementById('emergencyPhone').value;
+            const medicalHistory = document.getElementById('medicalHistory').value;
+            
+            // Validate required fields
+            if (!fullName || !dob || !gender || !phone) {
+                showMessage('error', 'Please fill all required fields (*)');
+                return;
+            }
+            
+            // Validate phone number
+            if (!/^[\d\s+()-]{10,15}$/.test(phone)) {
+                showMessage('error', 'Please enter a valid phone number');
+                return;
+            }
+            
+            // Create patient object
+            const newPatient = {
+                id: generatePatientId(),
+                fullName: fullName,
+                name: fullName,
+                dob: dob,
+                gender: gender.value,
+                bloodGroup: bloodGroup,
+                phone: phone,
+                email: email,
+                address: address,
+                emergencyName: emergencyName,
+                emergencyPhone: emergencyPhone,
+                medicalHistory: medicalHistory,
+                regDate: new Date().toLocaleDateString('en-IN'),
+                created_at: new Date().toISOString()
+            };
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+            
+            try {
+                // Try to save to MySQL first
+                const result = await addPatientToMySQL(newPatient);
+                console.log('Patient saved to MySQL:', result);
+                
+                if (result && result.id) {
+                    newPatient.id = result.id;
+                }
+                
+                patients.unshift(newPatient);
+                savePatients();
+                displayRecentPatients();
+                
+                showMessage('success', 'Patient registered successfully!', newPatient.id);
+                form.reset();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                console.error('Error saving to MySQL:', error);
+                // Save locally if MySQL fails
+                patients.unshift(newPatient);
+                savePatients();
+                displayRecentPatients();
+                showMessage('error', `MySQL save failed: ${error.message}. Patient saved locally only.`, newPatient.id);
+                form.reset();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Register Patient';
+            }
+        });
+        
+        // Set min date for DOB (must be at least 1 year old)
+        const today = new Date();
+        const minDate = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
+        const maxDate = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+        document.getElementById('dob').max = maxDate.toISOString().split('T')[0];
+        document.getElementById('dob').min = minDate.toISOString().split('T')[0];
+        
+        // Initialize
+        loadPatients();
+        
+        // Make functions global
+        window.viewPatient = viewPatient;
+        window.logout = logout;
+    </script>
+</body>
+</html>
